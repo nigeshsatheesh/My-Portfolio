@@ -87,18 +87,10 @@
     }
     schedule();
 })();
-document.querySelectorAll('.journey-card').forEach(function (card) {
-    card.addEventListener('click', function () {
-        if (window.matchMedia('(max-width: 700px)').matches) {
-            card.classList.toggle('expanded');
-        }
-    });
-});
 
 document.addEventListener('DOMContentLoaded', () => {
   const cards = document.querySelectorAll('.journey-card');
 
-  // true when the content is cut off (lines hidden by the clamp, or card overflow)
   function isCut(card) {
     const ul = card.querySelector('.card-content ul');
     const listCut = ul && ul.scrollHeight > ul.clientHeight + 1;
