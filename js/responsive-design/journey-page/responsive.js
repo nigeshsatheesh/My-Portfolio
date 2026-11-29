@@ -94,3 +94,38 @@ document.querySelectorAll('.journey-card').forEach(function (card) {
         }
     });
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.journey-card');
+
+  // true when the content is cut off (lines hidden by the clamp, or card overflow)
+  function isCut(card) {
+    const ul = card.querySelector('.card-content ul');
+    const listCut = ul && ul.scrollHeight > ul.clientHeight + 1;
+    const cardCut = card.scrollHeight > card.clientHeight + 1;
+    return listCut || cardCut;
+  }
+
+  function markClamped() {
+    cards.forEach(card => {
+      if (card.classList.contains('expanded')) return;
+      card.classList.toggle('is-clamped', isCut(card));
+    });
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      if (!card.classList.contains('is-clamped') &&
+          !card.classList.contains('expanded')) return;
+      card.classList.toggle('expanded');
+      if (!card.classList.contains('expanded')) {
+        requestAnimationFrame(markClamped);
+      }
+    });
+  });
+
+  markClamped();
+  window.addEventListener('resize', markClamped);
+  window.addEventListener('load', markClamped);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markClamped);
+});

@@ -271,7 +271,6 @@ html.js body {
     display: grid;
     grid-template-columns: repeat(2, max-content);
     column-gap: 50px;
-    row-gap: 10px;
 }
 .skills-card .card-content.languages-programming{
     display: flex;
@@ -280,22 +279,23 @@ html.js body {
 .skills-card .card-content .programming > ul{
     display: grid;
     grid-template-columns: 150px 50px;
-    row-gap: 5px;
-    margin-top: -15px;
+    row-gap: 10px;
 }
-.skills-card .card-content.tools-platform > ul > li{
-    margin-bottom: 30px;
+.skills-card .card-content.tools-platform > ul{
+    row-gap: 20px;
 }
-.skills-card .card-content.soft-skills > ul > li{
-    margin-bottom: 15px;
-    row-gap: 5px;
+.skills-card .card-content.frameworks-libraries > ul{
+    row-gap: 10px;
+}
+.skills-card .card-content.soft-skills > ul{
+    row-gap: 20px;
 }
 .skills-card .card-content:hover{
     transform: translatex(5px);
 }
 .skillspage-vector{
     position: absolute;
-    top: 0;
+    top: 40px;
     left: 0;
     z-index: -1;
     opacity: 30%;
@@ -1075,7 +1075,7 @@ html.js body {
 .contact-form input::placeholder{
     font-family: "HostGroteskItalic";
     font-style: italic;
-    font-size: 16px;
+    font-size: 13px !important;
     color: #232323;
     opacity: 75%;
     text-indent: 5px;
@@ -1115,7 +1115,7 @@ html.js body {
 .contact-form textarea::placeholder{
     font-family: "HostGroteskItalic";
     font-style: italic;
-    font-size: 16px;
+    font-size: 13px !important;
     color: #232323;
     opacity: 75%;
     text-indent: 5px;
@@ -2334,9 +2334,6 @@ nav a:hover{
             grid-template-columns: calc(150 * var(--u)) calc(50 * var(--u));
             margin-top: calc(-15 * var(--u));
         }
-        .skills-card .card-content.tools-platform > ul > li{
-            margin-bottom: calc(30 * var(--u));
-        }
         .skills-card .card-content.soft-skills > ul > li{
             margin-bottom: calc(15 * var(--u));
         }
@@ -3042,4 +3039,54 @@ nav a:hover{
         }
         @media (min-width: 3840px){ 
             .skillspage-vector{ --sv-stretch: 2.4; } 
+        }
+
+        :root{ --journey-card-height: 350px; --journey-card-lines: 10; }
+
+        :is(.journey-card, .journey-card-certifications, .journey-card-internships,
+        .journey-card-hackathons, .journey-card-workshops,
+        .journey-card-communities, .journey-card-achievements){
+            height: auto;
+            max-height: var(--journey-card-height);
+            min-height: 0;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .journey-card .card-title{
+            flex: 0 0 auto;
+        }
+        .journey-card .card-content{
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+        
+        .journey-card .card-content ul{
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: var(--journey-card-lines);
+            line-clamp: var(--journey-card-lines);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .journey-card .card-content li{
+            text-overflow: ellipsis;
+        }
+
+        .journey-card.is-clamped{
+            cursor: pointer;
+        }
+        .journey-card.expanded{
+            height: auto;
+            max-height: none;
+            overflow: visible;
+        }
+        .journey-card.expanded .card-content{
+            overflow: visible;
+        }
+        .journey-card.expanded .card-content ul{
+            display: block;
+            -webkit-line-clamp: unset;
+            line-clamp: unset;
+            overflow: visible;
         }

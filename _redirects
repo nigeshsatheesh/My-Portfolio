@@ -1,3 +1,15 @@
-/portfolio /html/ 200
-/portfolio/* /html/ 200
-/ /html/home 200
+/about      /html/      200
+/skills     /html/      200
+/works      /html/      200
+/journey    /html/      200
+/contact    /html/      200
+
+/portfolio/about    /about    301
+/portfolio/skills   /skills   301
+/portfolio/works    /works    301
+/portfolio/journey  /journey  301
+/portfolio/contact  /contact  301
+/portfolio          /about    301
+/portfolio/*        /about    301
+
+/           /html/home  200

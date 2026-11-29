@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!sections.length) return;
 
-    const basePath = "/portfolio/";
+    const basePath = "/";
 
     let scrollFrame = null;
     let isProgrammaticScroll = false;
@@ -14,13 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getSectionFromURL() {
         const path = window.location.pathname.replace(/\/+$/, "");
-        const match = path.match(/^\/portfolio\/(about|skills|works|journey|contact)$/i);
+        const match = path.match(/^\/(about|skills|works|journey|contact)$/i);
 
         return match ? match[1].toLowerCase() : null;
     }
 
     function updateURL(sectionId, method = "replaceState") {
-        const newURL = `${basePath}${sectionId}`;
+        const newURL = `/${sectionId}`;
 
         if (window.location.pathname !== newURL) {
             history[method]({ section: sectionId }, "", newURL);
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (url.origin !== window.location.origin) return;
 
         const match = url.pathname.match(
-            /^\/portfolio\/(about|skills|works|journey|contact)\/?$/i
+            /^\/(about|skills|works|journey|contact)\/?$/i
         );
 
         if (!match) return;

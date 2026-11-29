@@ -35,6 +35,21 @@ Portfolio-Styling
 }
 
 @font-face {
+    font-family: "HostGroteskMedium";
+    src: url('../assets/fonts/Host_Grotesk/HostGrotesk-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: "HostGroteskBold";
+    src: url('../assets/fonts/Host_Grotesk/HostGrotesk-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: "HostGroteskExtraBold";
+    src: url('../assets/fonts/Host_Grotesk/HostGrotesk-ExtraBold.ttf') format('truetype');
+}
+
+@font-face {
     font-family: "HostGroteskItalic";
     src: url('../assets/fonts/Host_Grotesk/HostGrotesk-Italic.ttf') format('truetype');
     font-style: italic;
@@ -214,8 +229,8 @@ hr {
 
 .nigesh {
     font-family: "HostGroteskItalic";
-    font-size: 36px;
-    font-style: italic;
+    font-size: 18px;
+    font-size: italic;
     color: #675D54;
     margin-left: 106px;
     position: absolute;
@@ -223,10 +238,10 @@ hr {
     z-index: 2;
 }
 
-.portfolio {
+.satheesh {
     font-family: "SpaceGroteskBold";
     color: #232323;
-    font-size: 395px;
+    font-size: 365px;
     letter-spacing: -22px;
     margin-left: 80px;
     position: absolute;
@@ -274,7 +289,7 @@ hr {
 }
 .homepage-vector{
     --h0: 100svh;
-    top: calc(100svh - var(--h0));
+    top: calc(102svh - var(--h0));
 }
 
 /*RESPONSIVE STYLING*/
@@ -301,12 +316,12 @@ body{
     padding-right: var(--g);
 }
 .nigesh{
-    font-size: max(18px, calc(36 * var(--t)));
+    font-size: max(50px, calc(18 * var(--t)));
     margin-left: max(16px, calc(106 * var(--t)));
-    bottom: calc(275 * var(--t));
+    bottom: calc(245 * var(--t));
 }
-.portfolio{
-    font-size: calc(395 * var(--t));
+.satheesh{
+    font-size: calc(365 * var(--t));
     letter-spacing: calc(-22 * var(--t));
     margin-left: max(12px, calc(80 * var(--t)));
     bottom: calc(-160 * var(--t));
@@ -315,7 +330,7 @@ body{
     width: calc(2000 * var(--t));
     height: calc(1124 * var(--t));
     margin-top: calc(-95 * var(--t));
-    margin-left: calc(50 * var(--t));
+    margin-left: calc(52 * var(--t));
 }
 .homepage-vector .vector{
     width: calc(1400 * var(--t));
@@ -374,48 +389,69 @@ body{
     @media (max-width: 360px) {
         .homepage-vector { 
             --ref-h: 806px;
-            transform: translate(15px, 645px); 
+            transform: translate(3px, 633px); 
+        }
+        .nigesh{
+            font-size: max(15px, calc(18 * var(--t)));
         }
     }
     /*IPHONE SE*/
     @media (min-width: 361px) and (max-width: 380px) {
         .homepage-vector { 
             --ref-h: 667px;
-            transform: translate(15px, 500px); 
+            transform: translate(7px, 490px); 
+        }
+        .nigesh{
+            font-size: max(14px, calc(18 * var(--t)));
         }
     }
     /*IPHONE 16*/
     @media (min-width: 381px) and (max-width: 400px) {
         .homepage-vector { 
             --ref-h: 852px;
-            transform: translate(15px, 675px); 
+            transform: translate(3px, 665px); 
+        }
+        .nigesh{
+            font-size: max(14px, calc(18 * var(--t)));
         }
     }
     /*PIXEL 9 & 10*/
     @media (min-width: 401px) and (max-width: 420px) {
         .homepage-vector { 
             --ref-h: 923px;
-            transform: translate(15px, 740px); 
+            transform: translate(3px, 725px); 
+        }
+        .nigesh{
+            font-size: max(15px, calc(18 * var(--t)));
         }
     }
     /*PIXEL 9 PRO*/
     @media (min-width: 421px) and (max-width: 439px){
         .homepage-vector { 
             --ref-h: 952px;
-            transform: translate(15px, 760px); 
+            transform: translate(5px, 747px); 
+        } 
+        .nigesh{
+            font-size: max(15px, calc(18 * var(--t)));
         }
     }
     /*IPHONE 16 PRO MAX*/
     @media (min-width: 440px) and (max-width: 480px){
         .homepage-vector { 
             --ref-h: 956px;
-            transform: translate(15px, 760px); 
+            transform: translate(5px, 745px); 
+        }
+        .nigesh{
+            font-size: max(15px, calc(18 * var(--t)));
         }
     }
     /*FOLDABLES*/
     @media (min-height: 968px) {
         .homepage-vector { 
-            transform: translate(15px, 738px); 
+            transform: translate(4px, 724px); 
+        }
+        .nigesh{
+            font-size: max(15px, calc(18 * var(--t)));
         }
     }
 
@@ -447,6 +483,9 @@ body{
             --ref-h: 1024px;
             transform: translate(15px, 680px); 
         }
+        .nigesh{
+            font-size: max(30px, calc(18 * var(--t)));
+        }
     }
     /*SURFACE PRO 10*/
     @media (min-width: 769px) and (max-width: 960px) {
@@ -454,12 +493,18 @@ body{
             --ref-h: 1442px;
             transform: translate(15px, 1010px); 
         }
+        .nigesh{
+            font-size: max(30px, calc(18 * var(--t)));
+        }
     }
     /*IPAD PRO 13*/
     @media (min-width: 961px) and (max-width: 1100px) {
         .homepage-vector { 
             --ref-h: 1376px;
             transform: translate(15px, 910px); 
+        }
+        .nigesh{
+            font-size: max(40px, calc(18 * var(--t)));
         }
     }
 
@@ -486,19 +531,19 @@ body{
     /*SMALL LAPTOP 1280 x 720*/
     @media (min-width: 1101px) and (max-width: 1365px) {
         .homepage-vector { 
-            transform: translate(15px, 141px); 
+            transform: translate(15px, 150px); 
         }
     }
     /*STANDARD LAPTOP 1366 x 768*/
     @media (min-width: 1366px) and (max-width: 1439px) {
         .homepage-vector { 
-            transform: translate(15px, 150px); 
+            transform: translate(15px, 160px); 
         }
     }
     /*MACBOOK 1440 x 900*/
     @media (min-width: 1440px) and (max-width: 1599px) {
         .homepage-vector { 
-            transform: translateX(15px) ; bottom: -60px; 
+            transform: translateX(30px) ; 
         }
     }
     /*1600 x 900 (your old value kept)*/
@@ -535,10 +580,10 @@ body{
             transform-origin: top left;
         }
         .nigesh{
-            scale: 1.25;
-            transform: translateY(-40px) translateX(25px)
+            scale: 4.25;
+            transform: translateY(-20px) translateX(25px)
         }
-        .portfolio{
+        .satheesh{
             scale: 1.25;
             transform: translateX(160px);
         }
@@ -566,14 +611,14 @@ body{
             transform: translateY(100px);
         }
         .homepage-vector {
-            transform: translate(-20px, 250px) scale(1.6);
+            transform: translate(20px, 250px) scale(1.6);
             transform-origin: top left;
         }
         .nigesh{
-            scale: 1.7;
-            transform: translateY(-120px) translateX(35px)
+            scale: 4.7;
+            transform: translateY(-50px) translateX(35px)
         }
-        .portfolio{
+        .satheesh{
             scale: 1.7;
             transform: translateY(-50px) translateX(300px);
         }
@@ -601,14 +646,14 @@ body{
             transform: translateY(150px);
         }
         .homepage-vector {
-            transform: translate(45px, 365px) scale(2.5);
+            transform: translate(60px, 365px) scale(2.5);
             transform-origin: top left;
         }
         .nigesh{
-            scale: 2.5;
-            transform: translateY(-150px) translateX(100px)
+            scale: 8;
+            transform: translateY(-50px) translateX(40px)
         }
-        .portfolio{
+        .satheesh{
             scale: 2.5;
             transform: translateY(-50px) translateX(480px);
         }
